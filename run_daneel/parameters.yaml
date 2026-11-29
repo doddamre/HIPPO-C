@@ -21,3 +21,16 @@ detection:
   random_forest:
     n_estimators: 500
     max_depth: null
+  cnn:                           # settings for -d cnn
+    output_dir: CNN
+    epochs: 200
+    batch_size: 32
+    patience: 20
+    network:                     # these values reproduce the notebook's default CNN
+      conv_filters: [64, 128, 256]
+      conv_dropout: [0.3, 0.3, 0.4]
+      dense_units: [512, 256, 128]
+      dense_dropout: 0.2
+      learning_rate: 0.0005
+      focal_gamma: 2.5
+      focal_alpha: 0.75
