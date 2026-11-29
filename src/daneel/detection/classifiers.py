@@ -50,7 +50,7 @@ class RandomForestClassifier:
         self.random_state = params.get("random_state", 42)
         self.samples_per_class = params.get("samples_per_class", 350)
         self.use_scaler = params.get("use_scaler", False)
-        self.output_dir = Path(params.get("output_dir", "rf_results"))
+        self.output_dir = Path(params.get("output_dir", "RF_results"))
         self.rf_params = {
             "n_estimators": 500,
             "max_depth": None,
@@ -224,7 +224,7 @@ class RandomForestClassifier:
         print(f"\nResults saved in {self.output_dir}/")
         return results
 
-def focal_loss(self, gamma=2.5, alpha=0.75):
+def focal_loss( gamma=2.5, alpha=0.75):
     """Focal loss optimized for severe imbalance (binary)."""
     def focal_loss_fixed(y_true, y_pred):
         epsilon = K.epsilon()
@@ -248,7 +248,7 @@ class CNNClassifier:
         self.samples_per_class = params.get("samples_per_class", 350)
         # CNN-specific settings (``cnn:`` subsection of the YAML)
         cnn = params.get("cnn", {}) or {}
-        self.output_dir = Path(cnn.get("output_dir", "CNN"))
+        self.output_dir = Path(cnn.get("output_dir", "CNN_results"))
         self.epochs = cnn.get("epochs", 200)
         self.batch_size = cnn.get("batch_size", 32)
         self.patience = cnn.get("patience", 20)
@@ -271,60 +271,28 @@ class CNNClassifier:
         self.X_err_test = None
     
     def load_data(self):
-        """Load CSV, split, balance train set, and standardize features."""
-        print("\n" + "="*70)
-        print("LOADING DATA")
-        print("="*70)
-        
-        df = pd.read_csv(self.csv_path)
-        print(f"Dataset: {df.shape[0]} samples")
-        flux_cols = [f'flux_{i:04d}' for i in range(self.n_bins)]
-        flux_err_cols = [f'flux_err_{i:04d}' for i in range(self.n_bins)]
-        X = df[flux_cols].values
-        y = df['label'].values
-        
-        print("\nOriginal distribution:")
-        print(f"  Class 0: {(y==0).sum()}, Class 1: {(y==1).sum()}")
-        if (y==0).sum() > 0:
-            print(f"  Ratio: {(y==1).sum() / (y==0).sum():.2f}:1")
-        
-        # Train/test split (keep errors aligned; stratify to preserve class ratio)
-        X_train, X_test, y_train, y_test = train_test_split(
-                    X, y, test_size=self.test_size,
-                    random_state=self.random_state, stratify=y)
-            
-        np.random.seed(self.random_state)  # augmentation uses numpy's RNG
+        df = pd.read_csv(self.data_path)
+        flux_cols = [f"flux_{i:04d}" for i in range(self.n_bins)]
+        err_cols = [f"flux_err_{i:04d}" for i in range(self.n_bins)]
+        X, X_err, y = df[flux_cols].values, df[err_cols].values, df["label"].values
+        meta_cols = ["toi_name", "tic", "label", "disp", "period_d",
+                     "t0_bjd", "dur_hr", "sector"]
+        metadata = df[meta_cols]
+        (X_train, X_test, y_train, y_test,
+         _, X_err_test, _, idx_test) = train_test_split(
+            X, y, X_err, np.arange(len(y)), test_size=self.test_size,
+            random_state=self.random_state, stratify=y)
+        np.random.seed(self.random_state)
         X_train, y_train = create_balanced_dataset(
             X_train, y_train, samples_per_class=self.samples_per_class)
+        self.scaler = StandardScaler()
+        X_train = self.scaler.fit_transform(X_train).reshape(-1, self.n_bins, 1)
+        X_test = self.scaler.transform(X_test).reshape(-1, self.n_bins, 1)
+        self.metadata_test = metadata.iloc[idx_test].reset_index(drop=True)
+        self.X_err_test = X_err_test
+        print(f"Train: {X_train.shape}, Test: {X_test.shape}")
+        return X_train, X_test, y_train, y_test
         
-        print(f"\nInitial split - Train: {len(X_train)}, Test: {len(X_test)}")
-        
-        # Balance training set
-        X_train, y_train = create_balanced_dataset(X_train, y_train, samples_per_class=350)
-        
-        # Standardize (fit on train, apply to test)
-        print("\n" + "="*70)
-        print("STANDARDIZATION")
-        print("="*70)
-        
-        scaler = StandardScaler()
-        X_train = scaler.fit_transform(X_train)
-        X_test = scaler.transform(X_test)
-        
-        print(f"Train: mean={X_train.mean():.6f}, std={X_train.std():.6f}")
-        print(f"Test:  mean={X_test.mean():.6f}, std={X_test.std():.6f}")
-        
-        # Reshape for Conv1D: (samples, timesteps, channels)
-        X_train = X_train.reshape(-1, n_bins, 1)
-        X_test = X_test.reshape(-1, n_bins, 1)
-        metadata_test = metadata.iloc[idx_test].reset_index(drop=True)
-        
-        print(f"\nFinal - X_train: {X_train.shape}, X_test: {X_test.shape}")
-        print(f"Train dist: 0={( y_train==0).sum()}, 1={(y_train==1).sum()}")
-        
-        # Return standardized test for model input, but also return the standardized
-        # copy (X_test_orig) so we can inverse-transform for plotting with error bars.
-        return X_train, X_test, y_train, y_test, metadata_test, X_test.copy(), X_err_test, scaler
 
     def build_model(self):
         p = self.cnn_params
