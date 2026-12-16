@@ -1,0 +1,21 @@
+Assignment 3, Task A: forward-model parameters, HIP 67522 c
+Code: TauREx 3 transmission model, notebook HIP67522c_assignment3_taskA.ipynb
+
+Planet
+  radius = 0.708 R_Jup (Barber et al. 2024)
+  mass = 0.063 M_Jup (about 20 Earth masses). CHOSEN placeholder: the mass is not measured, only Mp < 22 Mearth (Chakraborty et al. 2026)
+Star (blackbody)
+  Teff = 5675.0 K, radius = 1.38 R_sun
+Atmosphere
+  temperature profile: isothermal, T = 917.0 K (equilibrium temperature)
+  pressure grid: 100 layers, 1 to 1e+06 Pa
+  fill gases: H2, He with He/H2 ratio 0.25
+  random abundances (volume mixing ratio), seed 67522, exponent uniform in [-8, -2]:
+    H2O = 7.554791e-03
+    CH4 = 3.868719e-07
+    CO2 = 4.249976e-07
+    CO = 1.961388e-03
+Model contributions: Absorption, CIA (H2-H2, H2-He), Rayleigh
+Opacities: ExoMol R=15000, 0.3 to 50 um (xsecs folder); CIA: HITRAN
+Uncertainty column: 1e-05 (10 ppm), constant
+Commit hash and date: fill in after committing this task

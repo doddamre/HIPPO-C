@@ -1,0 +1,54 @@
+[Global]
+xsec_path = c:/Users/snupido/Documents/Projects/Code/compastro/HIP 67522 c/atmosphere/xsecs
+cia_path = c:/Users/snupido/Documents/Projects/Code/compastro/HIP 67522 c/atmosphere/cia/hitran
+
+[Chemistry]
+chemistry_type = taurex
+fill_gases = H2, He
+ratio = 0.25
+
+    [[H2O]]
+    gas_type = constant
+    mix_ratio = 7.554791e-03
+
+    [[CH4]]
+    gas_type = constant
+    mix_ratio = 3.868719e-07
+
+    [[CO2]]
+    gas_type = constant
+    mix_ratio = 4.249976e-07
+
+    [[CO]]
+    gas_type = constant
+    mix_ratio = 1.961388e-03
+
+[Temperature]
+profile_type = isothermal
+T = 917.0
+
+[Pressure]
+profile_type = Simple
+atm_min_pressure = 1
+atm_max_pressure = 1e+06
+nlayers = 100
+
+[Planet]
+planet_type = Simple
+planet_mass = 0.063
+planet_radius = 0.708
+
+[Star]
+star_type = blackbody
+temperature = 5675.0
+radius = 1.38
+
+[Model]
+model_type = transmission
+
+    [[Absorption]]
+
+    [[CIA]]
+    cia_pairs = H2-H2, H2-He
+
+    [[Rayleigh]]
