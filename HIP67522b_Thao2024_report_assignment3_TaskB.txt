@@ -1,0 +1,52 @@
+Assignment 3, Task B: HIP 67522 b
+Article: Thao et al. 2024, "The Featherweight Giant: Unraveling the Atmosphere
+         of a 17 Myr Planet with JWST", AJ 168:297, arXiv:2409.16355
+Data: NASA Exoplanet Archive atmospheric spectra collection (Thao et al. 2024),
+      JWST NIRSpec/G395H, program GO-2498, observed 2023 Feb 26
+      Spectrum range in the archive table: 2.74-5.16 um, 141 points
+
+NOTE: HIP 67522 c (the Assignment 2 planet) has no published JWST transmission
+spectrum, so HIP 67522 b, in the same system, is used.
+
+STAR: HIP 67522 
+Spectral type              G0 IV
+Age                        17 +/- 2 Myr
+Radius                     1.38 +/- 0.06 Rsun
+Effective temperature      5650 K (spectroscopic value used in the paper)
+Stellar density            0.46 +/- 0.06 rho_sun (Rizzuto et al. 2020 prior)
+Mass, metallicity, distance   [look up in Rizzuto et al. 2020 or the archive page]
+
+PLANET: HIP 67522 b (TESS transit fit, Table 2)
+Orbital period             6.9594718 days
+Rp/Rs                      0.0649 +0.0017/-0.0018
+Planet radius              9.763 +0.493/-0.504 Rearth (assumes Rs = 1.38 Rsun)
+Semi-major axis            0.0747 +0.0034/-0.0038 AU
+a/Rs                       11.63 +0.13/-0.3
+Inclination                89.2 +0.54/-0.61 deg
+Impact parameter           0.16 +0.12/-0.11
+Equilibrium temperature    1176 +22/-17 K (albedo 0, full heat redistribution)
+Transit depth (TESS)       0.421 +/- 0.022 %
+Mass (retrieval)           13.8 +/- 1.0 Mearth
+Density                    < 0.10 g/cm^3
+
+JWST broadband fit (Table 7): Rp/Rs = 0.06974 +0.00025/-0.00024,
+a/Rs = 11.37 +/- 0.14, inc = 89.62 deg
+
+ATMOSPHERIC CHEMISTRY REPORTED IN THE PAPER
+Free retrieval (section 8), constant-with-height abundances:
+  log10 X(CO2) = -5.56 +0.81/-0.95   (detected at 11 sigma)
+  log10 X(H2O) = -3.56 +0.81/-0.96   (7 sigma)
+  log10 X(CO)  = -3.91 +1.01/-1.09   (3.5 sigma)
+  log10 X(H2S) = -4.91 +0.65/-0.78   (2.1 sigma)
+  log10 X(SO2) = -7.26 +0.55/-0.57   (1.8 sigma)
+  CH4: not reported as detected; the paper says a CH4 feature at ~3.3 um is
+       not seen in the data
+C/O (retrieval)            0.31 +0.17/-0.11
+Metallicity (retrieval)    unconstrained, 99% upper limit [M/H] = 1.15
+Photochemical models       best fit 10x solar metallicity, C/O = 0.5x solar;
+                           SO2 feature indicates 3-10x solar
+Best clear equilibrium model   15 Mearth, [M/H] = 1.5, C/O = 0.25x solar
+Clouds/hazes               no strong evidence for clouds or hazes
+Retrieved temperature      [not found in the text I read; check section 8 and
+                           Figure 16]
+Main features              H2O 2.8-3.5 um; CO2 4.2-4.5 um; SO2 ~4.05 um; CO ~4.65 um
