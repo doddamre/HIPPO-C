@@ -18,4 +18,4 @@ Atmosphere
 Model contributions: Absorption, CIA (H2-H2, H2-He), Rayleigh
 Opacities: ExoMol R=15000, 0.3 to 50 um (xsecs folder); CIA: HITRAN
 Uncertainty column: 1e-05 (10 ppm), constant
-Commit hash and date: fill in after committing this task
+Commit hash and date: 63d44ab5f091a45cc131ce144312b17f0759f601, 2026-12-16 16:02:19 +0100
