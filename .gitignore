@@ -171,3 +171,9 @@ cython_debug/
 .idea/
 .vscode/
 .DS_Store
+
+# JupyterLab LSP shadow copies
+.virtual_documents/
+
+# TauREx retrieval outputs (large)
+*.h5
