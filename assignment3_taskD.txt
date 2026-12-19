@@ -1,0 +1,39 @@
+Assignment 3, Task D: retrieval of the Task B JWST spectrum of HIP 67522 b
+Code: notebook HIP67522b_assignment3_taskD.ipynb (TauREx 3.4.0, UltraNest)
+Data: Thao et al. 2024 (AJ 168:297), JWST NIRSpec/G395H, 141 points 2.74-5.16 um (file from Task B)
+Model: isothermal, H2/He fill (He/H2 = 0.25), constant-with-height H2O, CH4, CO2, CO; absorption + CIA (H2-H2, H2-He) + Rayleigh
+Optimizer: UltraNest, 100 live points, 6 slice steps, no improvement loops, 16 parallel workers
+
+FIXED PARAMETERS
+  planet mass        0.0434 M_Jup (13.8 M_earth, Thao et al. 2024)
+  star temperature   5650 K (blackbody)
+  star radius        1.38 R_sun
+  pressure grid      100 layers, 1 to 1e6 Pa
+  He/H2 ratio        0.25
+
+RETRIEVED PARAMETERS (uniform priors; median and 1 sigma = 16th/84th percentile; gases in log10 volume mixing ratio)
+parameter                   prior  retrieved   -sigma   +sigma  95% upper   published (Thao et al. 2024)
+planet_radius            [0.3, 2]     0.6832  0.00401   0.0291              0.9365 -0.0032/+0.0034
+T                     [300, 2000]       1374      283     34.6              1176 -17/+22
+log_H2O                 [-12, -1]     -6.018   0.0682    0.594      -5.21   -3.56 -0.96/+0.81
+log_CH4                 [-12, -1]     -10.02      1.4     1.01      -8.83   no value reported (3.3 um feature not seen)
+log_CO2                 [-12, -1]       -7.8   0.0625     0.57      -7.01   -5.56 -0.95/+0.81
+log_CO                  [-12, -1]     -8.241     0.65     1.49      -6.01   -3.91 -1.1/+1
+
+Notes on the comparison:
+  planet_radius: published value is the JWST white-light Rp/Rs = 0.06974 times Rs = 1.38 R_sun; TauREx's radius is
+    the radius at the bottom of the grid (1e6 Pa), so the two are not the same quantity.
+  T: the paper's retrieval reports no temperature (non-isothermal Madhusudhan & Seager profile); published value is the
+    equilibrium temperature (Table 2, albedo 0, full redistribution).
+  Paper's free retrieval: CHIMERA-based, MultiNest, also H2S and SO2 and patchy clouds; this model has none of those.
+  Planet mass is fixed here to the paper's retrieved 13.8 +/- 1.0 M_earth.
+  Absolute abundances: ours are about 2 dex below the paper's, but the H2O/CO2 ratio agrees:
+    log(H2O/CO2) = 1.78 -0.03/+0.04 here, -3.56 - (-5.56) = 2.00 in the paper.
+    Our model has no clouds: with a clear atmosphere, lower abundances plus a smaller reference radius give the same
+    feature sizes (the known radius-abundance degeneracy), while the paper fits patchy clouds. The T posterior has
+    two modes (about 1050 K and 1400 K), so its median and 1 sigma do not describe it well.
+  Fit quality: chi2/N = 2.32 over 141 points (paper: 1.042). The largest residuals are at 2.9-3.05 um
+    (H2O band edge) and 4.6-5.0 um (CO region); the 4.0-4.1 um points, where the paper finds SO2, sit above the model.
+  ln Z = 966.43
+
+Commit hash and date: fill in after committing this task
