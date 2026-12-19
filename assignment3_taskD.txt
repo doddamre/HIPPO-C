@@ -36,4 +36,4 @@ Notes on the comparison:
     (H2O band edge) and 4.6-5.0 um (CO region); the 4.0-4.1 um points, where the paper finds SO2, sit above the model.
   ln Z = 966.43
 
-Commit hash and date: fill in after committing this task
+Commit hash and date: 49e925bdd636f96bc1c37c9aa48dead15c4c43f4, 2026-12-19 16:38:45 +0100
